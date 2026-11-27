@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Nonogram</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Daily Nonogram</h1>
+    <p class="meta"><span id="number"></span> <span id="date"></span></p>
+  </header>
+
+  <div class="bar">
+    <div class="modes" role="group" aria-label="Tool">
+      <button type="button" id="mode-fill" aria-pressed="true">Fill</button>
+      <button type="button" id="mode-cross" aria-pressed="false">Mark empty</button>
+    </div>
+    <output id="timer" aria-label="Time taken">0:00</output>
+  </div>
+
+  <div id="board" class="board" role="grid" aria-label="Puzzle grid"></div>
+
+  <section id="result" class="result" hidden aria-live="polite">
+    <h2>Solved</h2>
+    <p id="result-text"></p>
+    <button type="button" id="copy">Copy result</button>
+    <p class="next" id="next"></p>
+  </section>
+
+  <div class="bar foot">
+    <button type="button" id="reset" class="quiet">Start again</button>
+    <details>
+      <summary>How to play</summary>
+      <p>Fill squares so that every row and column matches its numbers. Each number is a run of filled squares, in order, with at least one gap between runs. A row marked <b>3 1</b> has a run of three, a gap, then a single square.</p>
+      <p>Use <b>Mark empty</b> for squares you know stay blank. Drag to paint several squares. On a keyboard, move with the arrow keys, fill with Space and mark with X.</p>
+      <p>A new puzzle arrives at midnight UTC.</p>
+    </details>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

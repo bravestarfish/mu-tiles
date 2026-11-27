@@ -1,0 +1,23 @@
+{
+  "name": "Local Weather",
+  "short_name": "Weather",
+  "description": "Current conditions and a five-day forecast for 70 European cities. A demonstration of two ways to get live data into a tile that has no network access: it carries a forecast snapshot from when it was last published, and it asks the app showing it for a fresher one. Forecast data from MET Norway, CC BY 4.0.",
+  "categories": [
+    "utilities",
+    "weather"
+  ],
+  "background_color": "#faf8f3",
+  "theme_color": "#2f6fb0",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512"
+    }
+  ],
+  "sizing": {
+    "width": 400,
+    "height": 640,
+    "minWidth": 280,
+    "fit": "height"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Daily Nonogram",
+  "short_name": "Nonogram",
+  "description": "One small picture-logic puzzle a day, the same for everyone. Every puzzle can be solved by logic alone, with no guessing. Works fully offline.",
+  "categories": ["games", "puzzle"],
+  "background_color": "#faf8f3",
+  "theme_color": "#2f4bd8",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512" }],
+  "screenshots": [{ "src": "/banner.png", "sizes": "1200x630", "label": "A daily 7 by 7 nonogram" }],
+  "sizing": { "width": 400, "height": 640, "minWidth": 280, "fit": "height" }
+}

@@ -1,0 +1,61 @@
+# Keeps the published Local Weather tile fresh: fetches the forecast for its 70
+# cities from MET Norway and republishes the tile with that snapshot inside.
+#
+# Secrets this needs (Settings > Secrets and variables > Actions):
+#   ATPROTO_APP_PASSWORD  an app password for the publishing account below
+#   MET_CONTACT           the contact address MET Norway sees in the User-Agent
+name: Refresh weather tile
+
+on:
+  schedule:
+    # Four times a day, matching how often MET updates forecasts outside the
+    # Nordic region. Never on the hour: MET asks for that, and GitHub's own
+    # scheduler is busiest then. Times are UTC, and GitHub may start a run late.
+    - cron: '23 1,7,13,19 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: weather-tile
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  ATPROTO_HANDLE: bravefish.mu.social
+  ATPROTO_DID: did:plc:ngt5aq7vcho754rjsmrsi45c
+  ATPROTO_PDS: https://eurosky.social
+  WEATHER_TILE_RKEY: 3n3cb65psws2x
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # The last responses from MET, so each request can ask "changed since?"
+      # instead of downloading a forecast that is the same as before.
+      - name: Restore forecast cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/weather
+          key: met-${{ github.run_id }}
+          restore-keys: met-
+
+      - name: Fetch forecasts from MET Norway
+        env:
+          MET_CONTACT: ${{ secrets.MET_CONTACT }}
+        run: npm run snapshot
+
+      - name: Publish the tile
+        env:
+          ATPROTO_APP_PASSWORD: ${{ secrets.ATPROTO_APP_PASSWORD }}
+        run: npm run publish:weather

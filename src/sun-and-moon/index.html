@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun and Moon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Sun and Moon</h1>
+    <label class="pick">
+      <span class="sr">City</span>
+      <select id="city"></select>
+    </label>
+  </header>
+
+  <div class="dates">
+    <button type="button" id="prev" aria-label="Previous day">&larr;</button>
+    <div>
+      <div id="date" class="date"></div>
+      <button type="button" id="today" class="link" hidden>Back to today</button>
+    </div>
+    <button type="button" id="next" aria-label="Next day">&rarr;</button>
+  </div>
+
+  <section class="card" aria-labelledby="sun-h">
+    <h2 id="sun-h">Sun</h2>
+    <svg id="arc" viewBox="0 0 320 104" role="img" aria-label="The sun's path today"></svg>
+    <p id="sun-note" class="note" hidden></p>
+    <dl id="sun-list"></dl>
+  </section>
+
+  <section class="card moon" aria-labelledby="moon-h">
+    <h2 id="moon-h">Moon</h2>
+    <div class="moon-row">
+      <svg id="disc" viewBox="-52 -52 104 104" role="img"></svg>
+      <dl id="moon-list"></dl>
+    </div>
+  </section>
+
+  <p class="foot">Calculated on your device. Sun times are for a flat horizon and are usually right to within a minute or two; moon dates are in the city's local time.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

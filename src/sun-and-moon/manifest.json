@@ -1,0 +1,11 @@
+{
+  "name": "Sun and Moon",
+  "short_name": "Sun & Moon",
+  "description": "Sunrise, sunset, day length and the phase of the moon for 70 European cities. Everything is calculated on your device, with no network and no location access.",
+  "categories": ["utilities", "weather"],
+  "background_color": "#faf8f3",
+  "theme_color": "#e0892b",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512" }],
+  "screenshots": [{ "src": "/banner.png", "sizes": "1200x630", "label": "Sun times and moon phase for a chosen city" }],
+  "sizing": { "width": 400, "height": 810, "minWidth": 280, "fit": "height" }
+}

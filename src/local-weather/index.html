@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Weather</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Local Weather</h1>
+    <label class="pick"><span class="sr">City</span><select id="city"></select></label>
+  </header>
+
+  <p id="status" class="status" role="status"></p>
+
+  <section id="missing" class="card" hidden>
+    <h2>No forecast here</h2>
+    <p id="missing-text"></p>
+    <button type="button" id="sample">Show sample data</button>
+  </section>
+
+  <div id="forecast" hidden>
+    <p id="sample-flag" class="flag" hidden>Sample data, not a real forecast.</p>
+    <section class="card now" aria-label="Now">
+      <div id="now-glyph" class="glyph big"></div>
+      <div>
+        <div id="now-temp" class="temp"></div>
+        <div id="now-text" class="cond"></div>
+      </div>
+      <dl id="now-list"></dl>
+    </section>
+    <section class="card" aria-labelledby="hours-h">
+      <h2 id="hours-h">Next hours</h2>
+      <ol id="hours" class="hours"></ol>
+    </section>
+    <section class="card" aria-labelledby="days-h">
+      <h2 id="days-h">Next days</h2>
+      <ol id="days" class="days"></ol>
+    </section>
+    <p class="foot"><span id="credit"></span> <button type="button" id="refresh" class="link">Refresh</button></p>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
