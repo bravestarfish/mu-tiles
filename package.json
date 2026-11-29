@@ -1,12 +1,12 @@
 {
   "name": "mu-tiles",
   "version": "0.1.0",
-  "description": "Web tiles: Daily Nonogram, Sun and Moon, and a draft host-fed Local Weather tile, with a local test host and weather backend.",
+  "description": "Web tiles: Daily Nonogram, Daily Bridges, Sun and Moon, and a draft host-fed Local Weather tile, with a local test host and weather backend.",
   "scripts": {
-    "bundle": "atile bundle src/daily-nonogram out/daily-nonogram.tile && atile bundle src/sun-and-moon out/sun-and-moon.tile && atile bundle src/local-weather out/local-weather.tile",
+    "bundle": "atile bundle src/daily-nonogram out/daily-nonogram.tile && atile bundle src/daily-bridges out/daily-bridges.tile && atile bundle src/sun-and-moon out/sun-and-moon.tile && atile bundle src/local-weather out/local-weather.tile",
     "host:build": "esbuild host/host.js --bundle --format=esm --outfile=host/host.bundle.js --log-level=warning",
     "host": "npm run bundle && npm run host:build && (node node_modules/@dasl/tile-server/dist/server.js localhost 4321 & node host/serve.mjs 8200)",
-    "test": "node test/puzzle.test.mjs && node test/metno.test.mjs",
+    "test": "node test/puzzle.test.mjs && node test/bridges.test.mjs && node test/metno.test.mjs",
     "weather": "node server/weather-feed.mjs",
     "snapshot": "node server/weather-feed.mjs --snapshot",
     "publish:weather": "node server/publish-weather.mjs"
