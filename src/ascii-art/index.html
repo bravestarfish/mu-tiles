@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII Art</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>ASCII Art</h1>
+    <p class="meta">Turn a photo into text that fits a Bluesky post. Your photo never leaves this device.</p>
+  </header>
+
+  <input type="file" id="file" accept="image/*" hidden>
+
+  <section id="start" class="drop">
+    <button type="button" id="pick" class="primary">Choose a photo</button>
+    <p class="hint">You can also paste a picture, or drop one here.</p>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <section id="work" hidden>
+    <div class="bar">
+      <div class="modes" role="group" aria-label="Kind of art">
+        <button type="button" data-mode="post" aria-pressed="true">Post</button>
+        <button type="button" data-mode="large" aria-pressed="false">Large</button>
+        <button type="button" data-mode="classic" aria-pressed="false">Classic</button>
+      </div>
+      <div class="modes small" role="group" aria-label="Preview as readers see it">
+        <button type="button" data-theme="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+
+    <div id="stage" class="stage" role="img" aria-label="Preview of the text art">
+      <div id="art" class="art" aria-hidden="true"></div>
+      <div id="caption-preview" class="caption-preview" hidden></div>
+    </div>
+    <p id="count" class="count" aria-live="polite"></p>
+    <p id="note" class="note" hidden></p>
+
+    <div class="bar actions">
+      <button type="button" id="copy" class="primary">Copy text</button>
+      <button type="button" id="save" class="quiet">Save image</button>
+      <button type="button" id="change" class="quiet">New photo</button>
+    </div>
+    <p id="copy-text" class="share" hidden></p>
+    <figure id="saved" class="saved" hidden>
+      <img id="saved-img" alt="The art as a picture">
+      <figcaption>If nothing was saved, press and hold the picture, or right-click it, to save it.</figcaption>
+    </figure>
+
+    <div class="controls">
+      <label class="field" id="caption-field">
+        <span>Caption</span>
+        <input type="text" id="caption" maxlength="240" autocomplete="off" placeholder="Optional. It shares the 300 characters.">
+      </label>
+      <label class="field" id="size-field" hidden>
+        <span>Size</span>
+        <input type="range" id="size" min="24" max="80" step="1" value="40">
+      </label>
+      <label class="field">
+        <span>Ink</span>
+        <input type="range" id="ink" min="-100" max="100" step="5" value="0" aria-describedby="ink-help">
+      </label>
+      <label class="field">
+        <span>Background</span>
+        <input type="range" id="background" min="-100" max="100" step="5" value="0" aria-describedby="background-help">
+      </label>
+
+      <div class="crop">
+        <canvas id="thumb" width="192" height="192" tabindex="0" role="img" aria-label="The part of the photo being drawn. Drag, or use the arrow keys, to move it."></canvas>
+        <div class="crop-side">
+          <label class="field stack">
+            <span>Zoom</span>
+            <input type="range" id="zoom" min="100" max="400" step="5" value="100">
+          </label>
+          <label class="field stack">
+            <span>Crop</span>
+            <select id="shape">
+              <option value="whole">Whole photo</option>
+              <option value="tall">Tall</option>
+              <option value="square">Square</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="invert"> <span>Draw the dark parts</span></label>
+          <label class="check"><input type="checkbox" id="filler"> <span>Dots in the gaps</span></label>
+        </div>
+      </div>
+    </div>
+
+    <details>
+      <summary>How it works</summary>
+      <p><b>Post</b> draws your photo in Braille characters, each one a small grid of eight dots. They are all the same width in every font, so the picture stays lined up in a Bluesky post, where ordinary ASCII art falls apart. The tile picks the largest picture that fits in 300 characters, at most 22 across so it does not wrap on a phone. That width is why tall pictures get the most detail and wide ones the least.</p>
+      <p><b>Large</b> is the same with more detail, too long for one post. <b>Classic</b> uses letters and symbols and needs a fixed-width font. Save either as an image to share it.</p>
+      <p id="ink-help"><b>Ink</b> makes the picture lighter or heavier.</p>
+      <p id="background-help"><b>Background</b> decides how much of the dim part of the photo is left empty.</p>
+      <p>The dots are drawn in the reader's text colour: dark on a light theme, light on a dark one. Use Light and Dark to see both. <b>Dots in the gaps</b> puts a single dot in each empty space, for the rare screen that draws empty Braille narrower than the rest.</p>
+      <p>Nothing is uploaded. The tile has no network access, and the photo is read and converted on your device.</p>
+    </details>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "ASCII Art",
+  "short_name": "ASCII Art",
+  "description": "Turn a photo into text art that fits a Bluesky post and survives being pasted into one. The picture is drawn in Braille dots, which line up in any font. Your photo never leaves your device.",
+  "categories": ["utilities", "graphics"],
+  "background_color": "#faf8f3",
+  "theme_color": "#0e7c66",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512" }],
+  "screenshots": [{ "src": "/banner.png", "sizes": "1200x630", "label": "A photo of a tower turned into Braille dot art, 298 of 300 characters" }],
+  "sizing": { "width": 400, "height": 760, "minWidth": 280, "fit": "height" }
+}

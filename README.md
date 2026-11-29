@@ -6,6 +6,7 @@ Three web tiles and a local test host. Built 24 November 2026 against `@dasl/til
 |---|---|---|---|
 | Daily Nonogram | `src/daily-nonogram` | Nothing | Published 24 November 2026 from `sherif.mu.social` |
 | Sun and Moon | `src/sun-and-moon` | Nothing | Published 24 November 2026 from `sherif.mu.social` |
+| ASCII Art | `src/ascii-art` | Nothing. Uses the clipboard and downloads where the host allows them | Built 29 November 2026, not yet published |
 | Local Weather | `src/local-weather` | Nothing with a snapshot bundled; a forecast over tp-data for live numbers | Demonstration. The channel convention it speaks is still draft v0 |
 
 Bundled copies are in `out/` as `.tile` files.
@@ -16,6 +17,8 @@ Bundled copies are in `out/` as `.tile` files.
 
 **Sun and Moon.** Sunrise, sunset, solar noon, day length, civil twilight and moon phase for 70 European cities, calculated in the tile. The first city shown is guessed from the device's time zone, which never leaves the tile. Polar night and midnight sun are handled.
 
+**ASCII Art.** Turns a photo into text art sized for a Bluesky post. The picture is drawn in Braille characters (eight dots each), because they are the same width in a proportional font, where ordinary ASCII art falls apart; they also contain nothing the Bluesky app would turn into a hashtag, mention or link. The tile picks the largest picture that keeps the photo's proportions and fits `app.bsky.feed.post`'s 300 graphemes, at most 22 characters across (a phone's text column) and 24 lines (feeds fold at 25), and drops blank cells at the ends of lines, which is what lets a subject on an empty background grow. A caption shares the 300. Two other modes, larger Braille and classic ASCII, are for saving as an image. The photo is decoded and converted in the tile and goes nowhere. The numbers, how they were measured, and the real post that confirmed them are in `docs/ascii-art-prototype/NOTES.md`.
+
 **Local Weather.** The interface for a forecast, with no data of its own. It asks the host for `weather.forecast` over the tp-data channel and shows a plain explanation when the host cannot answer. See `docs/host-channel-draft-v0.md`.
 
 ## Run them locally
@@ -25,7 +28,7 @@ npm install
 npm run host      # bundles the tiles, then serves the test host
 ```
 
-Open http://localhost:8200/ in Chrome. The test host loads the `.tile` files through the real loader and a local tile server, each on its own random `*.localhost` origin. Useful query strings: `?tiles=local-weather`, `?feed=off` (host stays silent), `?feed=deny` (host refuses). The weather numbers the test host returns are made up.
+Open http://localhost:8200/ in Chrome. The test host loads the `.tile` files through the real loader and a local tile server, each on its own random `*.localhost` origin. Useful query strings: `?tiles=local-weather`, `?tiles=ascii-art`, `?feed=off` (host stays silent), `?feed=deny` (host refuses). The weather numbers the test host returns are made up.
 
 ## Weather backend
 
@@ -69,6 +72,7 @@ Publishing writes public records and blobs to the account you log in with, and p
 npx atile login <handle>               # asks for an app password; never pass it as an argument
 npx atile publish -s src/daily-nonogram
 npx atile publish -s src/sun-and-moon
+npx atile publish -s src/ascii-art
 ```
 
 `-s` remembers the record key for the folder, so publishing again updates the same tile. To have appmosphe.re index the account straight away, `POST https://appmosphe.re/api/index` with `{"actor": "<did>"}`.
@@ -82,8 +86,9 @@ npx atile publish -s src/sun-and-moon
 
 ## Checks
 
-- `npm test`: 1,500 days of puzzles generated, each with clues matching its solution; a sample brute-forced to confirm one solution. Also the MET Norway converter against a made-up response.
+- `npm test`: 1,500 days of puzzles generated, each with clues matching its solution; a sample brute-forced to confirm one solution. Also the MET Norway converter against a made-up response. Then ASCII Art: 420 made-up pictures across ten shapes, with random settings and captions, each converted for a post and checked to be within 300 graphemes, 22 across and 24 lines, to contain only Braille, to come back unchanged from the clean-up the Bluesky app applies to post text, and to trip none of its link, mention or tag patterns.
 - `test/astro.test.py` (needs Python with `astral` and `ephem`): sunrise and sunset within about two minutes of astral across six cities and five dates (twilight up to about three minutes at high latitudes in summer); full and new moon times within about ten minutes of PyEphem on five sample dates.
 - `test/browser.test.py` and `test/host.test.py` (need Python with Playwright, and Chrome): the tiles under the strict CSP, and the bundled `.tile` files through the real loader. No request left the tile origins in either.
+- ASCII Art was checked by hand on macOS on 29 November 2026, in Chrome: under the strict CSP (`node test/serve.mjs src/ascii-art 8104`) for every control, and as the bundled `.tile` through the real loader in the test host. In the test host the clipboard is not available and downloads are refused by the frame's sandbox, so the tile's fallbacks are what ran: the text is shown selected for copying, and the image is shown for saving by hand. It is not yet covered by the Playwright scripts.
 
 The test scripts were written and run on Linux; they have not been run on macOS.
