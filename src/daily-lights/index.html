@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Lights</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Daily Lights</h1>
+    <p class="meta"><span id="number"></span> <span id="date"></span></p>
+  </header>
+
+  <div class="bar" id="tools">
+    <div class="modes" role="group" aria-label="Tool">
+      <button type="button" id="mode-lamp" aria-pressed="true">Lamp</button>
+      <button type="button" id="mode-mark" aria-pressed="false">Mark empty</button>
+    </div>
+    <button type="button" id="undo" class="quiet" disabled>Undo</button>
+    <output id="timer" aria-label="Time taken">0:00</output>
+  </div>
+
+  <section id="result" class="bar result" hidden aria-live="polite">
+    <p id="result-text"></p>
+    <button type="button" id="copy">Copy result</button>
+  </section>
+
+  <div id="board" class="board" role="grid" aria-label="Puzzle grid"></div>
+
+  <p id="hint" class="hint" aria-live="polite"></p>
+  <p id="share-text" class="share" hidden></p>
+
+  <div class="bar foot">
+    <div class="row">
+      <button type="button" id="reset" class="quiet">Start again</button>
+      <span id="next" class="next"></span>
+    </div>
+    <div id="new-day" class="row" hidden>
+      <span id="new-day-text"></span>
+      <button type="button" id="play-new" class="quiet">Play it</button>
+    </div>
+    <details>
+      <summary>How to play</summary>
+      <p>The black squares are blocks. Every other square is open: dark blue at first, yellow once it is lit.</p>
+      <p>Place lamps on open squares. A lamp lights its own square and every open square in a straight line from it (left, right, up and down) until a block or the edge of the board stops the light.</p>
+      <p>Light every open square, and never let one lamp shine on another.</p>
+      <p>Some blocks carry a number. It counts the lamps in the squares touching that block's four sides: above, below, left and right. Corners do not count. A <b>2</b> means exactly two of those squares hold a lamp; a <b>0</b> means none of them does. A block with no number has no such rule.</p>
+      <p>Tap a square to place a lamp, and again to take it away. <b>Mark empty</b> puts a dot on squares you know hold no lamp. You never need to guess, but you will need to think a step ahead: if a lamp here would leave some square impossible to light, it does not go here.</p>
+      <p>On a keyboard: arrow keys to move, Space for a lamp, X to mark, Ctrl+Z to undo.</p>
+      <p>Everyone gets the same puzzle, and a new one arrives at midnight UTC. Your first solve of the day is the time that counts.</p>
+    </details>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

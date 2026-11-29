@@ -1,0 +1,11 @@
+{
+  "name": "Daily Bridges",
+  "short_name": "Bridges",
+  "description": "One small island puzzle a day, the same for everyone. Join the islands with bridges so each has as many as its number says; no guessing needed. Works fully offline.",
+  "categories": ["games", "puzzle"],
+  "background_color": "#faf8f3",
+  "theme_color": "#2f4bd8",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512" }],
+  "screenshots": [{ "src": "/banner.png", "sizes": "1200x630", "label": "A daily 9 by 9 bridges puzzle" }],
+  "sizing": { "width": 400, "height": 620, "minWidth": 280, "fit": "height" }
+}

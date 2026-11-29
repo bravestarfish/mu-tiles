@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Bridges</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Daily Bridges</h1>
+    <p class="meta"><span id="number"></span> <span id="date"></span></p>
+  </header>
+
+  <div class="bar" id="tools">
+    <button type="button" id="undo" class="quiet" disabled>Undo</button>
+    <output id="timer" aria-label="Time taken">0:00</output>
+  </div>
+
+  <section id="result" class="bar result" hidden aria-live="polite">
+    <p id="result-text"></p>
+    <button type="button" id="copy">Copy result</button>
+  </section>
+
+  <svg id="board" class="board" role="group" aria-label="Puzzle: islands to join with bridges"></svg>
+
+  <p id="hint" class="hint" aria-live="polite"></p>
+  <p id="share-text" class="share" hidden></p>
+
+  <div class="bar foot">
+    <div class="row">
+      <button type="button" id="reset" class="quiet">Start again</button>
+      <span id="next" class="next"></span>
+    </div>
+    <div id="new-day" class="row" hidden>
+      <span id="new-day-text"></span>
+      <button type="button" id="play-new" class="quiet">Play it</button>
+    </div>
+    <details>
+      <summary>How to play</summary>
+      <p>Each circle is an island, and its number says how many bridges must touch it. Bridges run straight across or straight down between two islands, at most two between the same pair, and they never cross.</p>
+      <p>When you are done, every island has its number of bridges and you can walk from any island to any other. You never need to guess.</p>
+      <p>Tap the water between two islands to build a bridge, again for a second one, and once more to take them away. You can also swipe from an island towards its neighbour.</p>
+      <p>On a keyboard: arrow keys move between islands, Shift with an arrow key builds in that direction, Ctrl+Z undoes.</p>
+      <p>Everyone gets the same puzzle, and a new one arrives at midnight UTC. Your first solve of the day is the time that counts.</p>
+    </details>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
