@@ -6,7 +6,7 @@ Three web tiles and a local test host. Built 24 November 2026 against `@dasl/til
 |---|---|---|---|
 | Daily Nonogram | `src/daily-nonogram` | Nothing | Published 24 November 2026 from `sherif.mu.social` |
 | Sun and Moon | `src/sun-and-moon` | Nothing | Published 24 November 2026 from `sherif.mu.social` |
-| ASCII Art | `src/ascii-art` | Nothing. Uses the clipboard and downloads where the host allows them | Built 29 November 2026, not yet published |
+| ASCII Art | `src/ascii-art` | Nothing. Uses the clipboard and downloads where the host allows them | Published 29 November 2026 from `bravefish.mu.social` |
 | Local Weather | `src/local-weather` | Nothing with a snapshot bundled; a forecast over tp-data for live numbers | Demonstration. The channel convention it speaks is still draft v0 |
 
 Bundled copies are in `out/` as `.tile` files.
@@ -72,10 +72,12 @@ Publishing writes public records and blobs to the account you log in with, and p
 npx atile login <handle>               # asks for an app password; never pass it as an argument
 npx atile publish -s src/daily-nonogram
 npx atile publish -s src/sun-and-moon
-npx atile publish -s src/ascii-art
+npx atile publish -u bravefish.mu.social -s src/ascii-art
 ```
 
 `-s` remembers the record key for the folder, so publishing again updates the same tile. To have appmosphe.re index the account straight away, `POST https://appmosphe.re/api/index` with `{"actor": "<did>"}`.
+
+ASCII Art was first published on 29 November 2026 from `bravefish.mu.social` as `at://did:plc:ngt5aq7vcho754rjsmrsi45c/ing.dasl.masl/3n3h55ij4n226`.
 
 ## Constraints these tiles were written to
 
