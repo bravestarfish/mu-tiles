@@ -6,6 +6,7 @@ Three web tiles and a local test host. Built 24 November 2026 against `@dasl/til
 |---|---|---|---|
 | Daily Nonogram | `src/daily-nonogram` | Nothing | Published 24 November 2026 from `sherif.mu.social` |
 | Daily Bridges | `src/daily-bridges` | Nothing | Published 29 November 2026 from `bravefish.mu.social` |
+| Daily Lights | `src/daily-lights` | Nothing | Published 29 November 2026 from `bravefish.mu.social` |
 | Sun and Moon | `src/sun-and-moon` | Nothing | Published 24 November 2026 from `sherif.mu.social` |
 | Local Weather | `src/local-weather` | Nothing with a snapshot bundled; a forecast over tp-data for live numbers | Demonstration. The channel convention it speaks is still draft v0 |
 
@@ -16,6 +17,8 @@ Bundled copies are in `out/` as `.tile` files.
 **Daily Nonogram.** One 7 by 7 nonogram a day, derived from the UTC date, so every copy of the tile shows the same puzzle with no network. The generator only accepts puzzles that line-by-line logic solves completely, which also guarantees a single solution. Puzzle No. 1 is 24 November 2026. There are no streaks and no leaderboard.
 
 **Daily Bridges.** One bridges puzzle a day on a 9 by 9 board, 15 to 20 islands, derived from the UTC date like the nonogram. Each island's number says how many bridges touch it; bridges run straight, at most two between a pair, never cross, and must join every island into one group. The generator only accepts puzzles its own solver finishes with two rules a person uses: counting what each island still needs, and refusing a bridge that would cut a group of islands off from the rest. Both rules are sound, so a finished puzzle has a single solution. To keep it hard, a puzzle is only used if counting alone settles at most two fifths of the possible bridges at the start and the cut-off rule is needed at least three times (about one solvable draft in eighty). Islands joined by bridges share a colour, one colour per group, so the board shows how many separate groups are left. Puzzle No. 1 is 29 November 2026. There are no streaks and no leaderboard.
+
+**Daily Lights.** One lamp puzzle a day on an 8 by 8 board, derived from the UTC date. A lamp lights its row and column as far as the walls (the black blocks inside the grid, called blocks in the tile's own text); every open square must be lit, no lamp may shine on another, and a numbered wall has exactly that many lamps beside it. The solver works in three steps of rising effort: counting at the numbered walls, a dark square that only one place can light, and looking ahead (try a lamp or a blank in one square, follow the forced moves, and rule it out at a dead end). All three are sound, so a finished puzzle has a single solution. The generator numbers every wall, then takes numbers away for as long as the solver still finishes with at most five looks ahead, and keeps a puzzle only if it needs at least two and counting settles no more than half the open squares at the start. The board is night in both themes, with lit squares in warm yellow and brighter where beams cross. Puzzle No. 1 is 29 November 2026. There are no streaks and no leaderboard.
 
 **Sun and Moon.** Sunrise, sunset, solar noon, day length, civil twilight and moon phase for 70 European cities, calculated in the tile. The first city shown is guessed from the device's time zone, which never leaves the tile. Polar night and midnight sun are handled.
 
@@ -73,9 +76,10 @@ npx atile login <handle>               # asks for an app password; never pass it
 npx atile publish -s src/daily-nonogram
 npx atile publish -s src/sun-and-moon
 npx atile publish -u bravefish.mu.social -s src/daily-bridges
+npx atile publish -u bravefish.mu.social -s src/daily-lights
 ```
 
-`-s` remembers the record key for the folder, so publishing again updates the same tile. Daily Bridges was published on 29 November 2026 from `bravefish.mu.social` as `at://did:plc:ngt5aq7vcho754rjsmrsi45c/ing.dasl.masl/3n3h5obybok2n`; pass `-u bravefish.mu.social` to update it. Its address is in `LINK` at the top of `src/daily-bridges/app.js`, so a copied result carries a link.
+`-s` remembers the record key for the folder, so publishing again updates the same tile. Daily Bridges was published on 29 November 2026 from `bravefish.mu.social` as `at://did:plc:ngt5aq7vcho754rjsmrsi45c/ing.dasl.masl/3n3h5obybok2n`; pass `-u bravefish.mu.social` to update it. Its address is in `LINK` at the top of `src/daily-bridges/app.js`, so a copied result carries a link. Daily Lights was published the same day from the same account as `at://did:plc:ngt5aq7vcho754rjsmrsi45c/ing.dasl.masl/3n3h6psr26s2i`, with its address in `LINK` in `src/daily-lights/app.js`.
 
 To have appmosphe.re index the account straight away, `POST https://appmosphe.re/api/index` with `{"actor": "<did>"}`.
 
@@ -88,7 +92,7 @@ To have appmosphe.re index the account straight away, `POST https://appmosphe.re
 
 ## Checks
 
-- `npm test`: 1,500 days of puzzles generated, each with clues matching its solution; a sample brute-forced to confirm one solution. Then 1,500 days of bridges puzzles (about 20 seconds), each checked for shape, for the difficulty rule and for a stored solution that solves it, with every tenth day searched exhaustively to confirm one solution. Also the MET Norway converter against a made-up response.
+- `npm test`: 1,500 days of puzzles generated, each with clues matching its solution; a sample brute-forced to confirm one solution. Then 1,500 days of bridges puzzles (about 20 seconds), each checked for shape, for the difficulty rule and for a stored solution that solves it, with every tenth day searched exhaustively to confirm one solution. Then 1,500 days of lights puzzles (about 10 seconds), each checked for shape, for the difficulty rule measured afresh and for a stored solution that solves it, with every tenth day searched exhaustively to confirm one solution. Also the MET Norway converter against a made-up response.
 - `test/astro.test.py` (needs Python with `astral` and `ephem`): sunrise and sunset within about two minutes of astral across six cities and five dates (twilight up to about three minutes at high latitudes in summer); full and new moon times within about ten minutes of PyEphem on five sample dates.
 - `test/browser.test.py` and `test/host.test.py` (need Python with Playwright, and Chrome): the tiles under the strict CSP, and the bundled `.tile` files through the real loader. No request left the tile origins in either.
 

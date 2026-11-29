@@ -1,0 +1,11 @@
+{
+  "name": "Daily Lights",
+  "short_name": "Lights",
+  "description": "One small lamp puzzle a day, the same for everyone. Place lamps so every square is lit and no lamp shines on another; no guessing needed. Works fully offline.",
+  "categories": ["games", "puzzle"],
+  "background_color": "#faf8f3",
+  "theme_color": "#101a33",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512" }],
+  "screenshots": [{ "src": "/banner.png", "sizes": "1200x630", "label": "A daily 8 by 8 lamp puzzle" }],
+  "sizing": { "width": 400, "height": 640, "minWidth": 280, "fit": "height" }
+}
