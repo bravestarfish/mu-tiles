@@ -1,7 +1,7 @@
 {
   "name": "Daily Nonogram",
   "short_name": "Nonogram",
-  "description": "One small picture-logic puzzle a day, the same for everyone. Every puzzle can be solved by logic alone, with no guessing. Works fully offline.",
+  "description": "One small number puzzle a day, the same for everyone. Fill the grid so every row and column matches its numbers; no guessing needed. Works fully offline.",
   "categories": ["games", "puzzle"],
   "background_color": "#faf8f3",
   "theme_color": "#2f4bd8",

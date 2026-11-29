@@ -13,30 +13,39 @@
     <p class="meta"><span id="number"></span> <span id="date"></span></p>
   </header>
 
-  <div class="bar">
+  <div class="bar" id="tools">
     <div class="modes" role="group" aria-label="Tool">
       <button type="button" id="mode-fill" aria-pressed="true">Fill</button>
       <button type="button" id="mode-cross" aria-pressed="false">Mark empty</button>
     </div>
+    <button type="button" id="undo" class="quiet" disabled>Undo</button>
     <output id="timer" aria-label="Time taken">0:00</output>
   </div>
 
-  <div id="board" class="board" role="grid" aria-label="Puzzle grid"></div>
-
-  <section id="result" class="result" hidden aria-live="polite">
-    <h2>Solved</h2>
+  <section id="result" class="bar result" hidden aria-live="polite">
     <p id="result-text"></p>
     <button type="button" id="copy">Copy result</button>
-    <p class="next" id="next"></p>
   </section>
 
+  <div id="board" class="board" role="grid" aria-label="Puzzle grid"></div>
+
+  <p id="share-text" class="share" hidden></p>
+
   <div class="bar foot">
-    <button type="button" id="reset" class="quiet">Start again</button>
+    <div class="row">
+      <button type="button" id="reset" class="quiet">Start again</button>
+      <span id="next" class="next"></span>
+    </div>
+    <div id="new-day" class="row" hidden>
+      <span id="new-day-text"></span>
+      <button type="button" id="play-new" class="quiet">Play it</button>
+    </div>
     <details>
       <summary>How to play</summary>
-      <p>Fill squares so that every row and column matches its numbers. Each number is a run of filled squares, in order, with at least one gap between runs. A row marked <b>3 1</b> has a run of three, a gap, then a single square.</p>
-      <p>Use <b>Mark empty</b> for squares you know stay blank. Drag to paint several squares. On a keyboard, move with the arrow keys, fill with Space and mark with X.</p>
-      <p>A new puzzle arrives at midnight UTC.</p>
+      <p>The numbers next to each row and above each column say how many squares to fill in that line. <b>4</b> means a block of four filled squares. <b>3 1</b> means a block of three, a gap of at least one square, then a single square.</p>
+      <p>Tap a square to fill it, or drag to fill several. <b>Mark empty</b> puts a cross on squares you know stay blank. You have solved it when every row and column matches its numbers. You never need to guess.</p>
+      <p>On a keyboard: arrow keys to move, Space to fill, X to mark, Ctrl+Z to undo.</p>
+      <p>Everyone gets the same puzzle, and a new one arrives at midnight UTC. Your first solve of the day is the time that counts.</p>
     </details>
   </div>
 </main>
