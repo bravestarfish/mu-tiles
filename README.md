@@ -12,7 +12,7 @@ Bundled copies are in `out/` as `.tile` files.
 
 ## What each tile does
 
-**Daily Nonogram.** One 7 by 7 picture-logic puzzle a day, derived from the UTC date, so every copy of the tile shows the same puzzle with no network. The generator only accepts puzzles that line-by-line logic solves completely, which also guarantees a single solution. Puzzle No. 1 is 24 November 2026. There are no streaks and no leaderboard.
+**Daily Nonogram.** One 7 by 7 nonogram a day, derived from the UTC date, so every copy of the tile shows the same puzzle with no network. The generator only accepts puzzles that line-by-line logic solves completely, which also guarantees a single solution. Puzzle No. 1 is 24 November 2026. There are no streaks and no leaderboard.
 
 **Sun and Moon.** Sunrise, sunset, solar noon, day length, civil twilight and moon phase for 70 European cities, calculated in the tile. The first city shown is guessed from the device's time zone, which never leaves the tile. Polar night and midnight sun are handled.
 
